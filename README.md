@@ -10,7 +10,11 @@ Public demo: https://ghost-in-the-packet-2026.brian0972938994.chatgpt.site
 
 ## Current state
 
-This is a concept prototype. The first version was created with Codex; the challenge mode and specification were then developed in a Kiro IDE session. The current network-world redesign was implemented locally and needs further substantive Kiro iteration before a contest submission. Desktop and mobile layouts have had local browser checks; broader browser testing, a public GitHub repository, a public YouTube upload of the locally recorded demo, and a verified Kiro usage write-up are still needed. The public demo is deployed and the repository includes an MIT license.
+Ghost in the Packet was submitted to Kiroween 2026 in the Costume Contest category. The first version was created with Codex; the challenge mode and requirements specification were then developed in a Kiro IDE session. The current illustrated network-world redesign was implemented locally. The playable demo, public source repository, and narrated demonstration video are available below. Desktop and mobile layouts received local browser checks. The repository includes an MIT license and the `.kiro` specification at its root. The submission write-up describes Kiro's contribution to the challenge flow without attributing the later map redesign to Kiro.
+
+- [Play the demo](https://ghost-in-the-packet-2026.brian0972938994.chatgpt.site)
+- [Watch the narrated demo](https://youtu.be/m-pC2Jx2e8Q)
+- [View the Devpost submission](https://devpost.com/software/ghost-in-the-packet)
 
 The results screen can copy a demo URL with `?seed=N` to repeat the same set and order of incidents. A new run creates a new seed. Results show deployments used for each repair. The five security tools are SUCI, 5G AKA, DNSSEC, HTTPS/TLS, and MFA. The two performance tools are small cells and CDN/edge delivery. The web data path crosses the ISP, edge server, and data center; DNS is drawn as a separate query branch from the ISP router and rejoins the route after lookup. The trace is illustrative, not measured traffic.
 
