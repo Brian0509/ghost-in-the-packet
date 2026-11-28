@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghost in the Packet — Network World</title>
+  <meta name="description" content="Trace a packet across a living network map and repair the path from phone to website.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar"><a class="brand" href="#">✦ GHOST <span>IN THE PACKET</span></a><span class="tag">NETWORK WORLD · PROTOTYPE</span></header>
+    <main>
+      <section class="hero world-hero">
+        <p class="eyebrow">INTERACTIVE NETWORK JOURNEY / 004</p>
+        <h1>Follow the<br><em>packet.</em></h1>
+        <p class="lede">A phone sends data across a real-looking network world. Trace its path through radio access, routers, DNS, edge servers and a data center. Find where it stops, then repair the connection.</p>
+        <div class="hero-actions"><button id="startBtn" class="primary">Start the journey <span>↗</span></button><button id="learnBtn" class="ghost">Network field guide</button></div>
+        <p class="disclaimer">Educational simulation · No live network traffic captured</p>
+      </section>
+      <section id="experience" class="experience world-experience" aria-live="polite">
+        <div class="section-head"><div><p class="eyebrow">INTERACTIVE TOPOLOGY</p><h2>A connection across the city</h2></div><div id="phaseBadge" class="badge">READY</div></div>
+        <div class="world-workspace">
+        <div class="world-map">
+          <div class="world-map-head"><span>PHONE → 5G NETWORK → INTERNET → WEBSITE</span><span>Click a network node to diagnose it</span></div>
+          <div class="map-scroll">
+            <svg id="networkMap" viewBox="0 0 1080 570" role="group" aria-label="Illustrative network map from a mobile phone to a data center">
+              <defs>
+                <pattern id="groundDots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#bbd6ad" opacity=".65"/></pattern>
+                <filter id="packetGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <rect width="1080" height="570" rx="24" fill="#dcead0"/><rect width="1080" height="570" rx="24" fill="url(#groundDots)"/>
+              <path d="M0 130 Q170 90 305 160 T610 92 T1080 115 L1080 0 L0 0Z" fill="#c5dfb8"/>
+              <path d="M0 480 Q250 430 470 510 T1080 450 L1080 570 L0 570Z" fill="#c8e2bc"/>
+              <path d="M25 495 Q170 470 300 360 T520 250 T790 232 T1050 150" fill="none" stroke="#f8f7e7" stroke-width="48" opacity=".85"/>
+              <path d="M25 495 Q170 470 300 360 T520 250 T790 232 T1050 150" fill="none" stroke="#bdc9aa" stroke-width="2" stroke-dasharray="8 9"/>
+              <path d="M65 350 Q115 280 250 280 Q345 215 443 245 Q405 370 280 423 Q120 440 65 350Z" fill="#93cfe1" opacity=".65"/>
+              <path d="M335 205 Q460 117 630 158 Q705 192 705 310 Q580 354 430 322Z" fill="#aed8a0" opacity=".8"/>
+              <path d="M570 380 Q650 340 735 384 Q780 452 690 510 Q585 504 570 380Z" fill="#a2d5c9" opacity=".8"/>
+              <path d="M735 120 Q865 50 1037 105 L1050 345 Q910 390 765 295Z" fill="#a8d5e8" opacity=".8"/>
+              <text class="zone-label" x="104" y="258">MOBILE NETWORK</text>
+              <text class="zone-label" x="437" y="174">REGIONAL ISP</text>
+              <text class="zone-label" x="600" y="540">HOME + ENTERPRISE</text>
+              <text class="zone-label" x="837" y="101">CONTENT NETWORK</text>
+              <g class="map-decoration" transform="translate(62 416)"><rect x="-15" y="-28" width="32" height="51" rx="6" fill="#1e4145" stroke="#163235" stroke-width="3"/><rect x="-10" y="-21" width="22" height="34" rx="2" fill="#a6e9d5"/><circle cx="1" cy="17" r="2" fill="#dff9c9"/><text x="-20" y="48">PHONE</text></g>
+              <g class="map-decoration" transform="translate(525 229)"><ellipse rx="29" ry="13" fill="#e9f5e4" stroke="#285b65" stroke-width="4"/><path d="M-25 1v14q25 20 50 0V1 M-20 13h40" fill="#e9f5e4" stroke="#285b65" stroke-width="4"/><text x="-47" y="48">ISP ROUTER</text></g>
+              <g class="map-decoration" transform="translate(675 454)"><path d="M-41 0l41-31L42 0v36h-83Z" fill="#faf2df" stroke="#536f5f" stroke-width="3"/><rect x="-15" y="7" width="26" height="29" fill="#93cfe1"/><path d="M-46 0h92" stroke="#ba7658" stroke-width="6"/><text x="-51" y="60">LOCAL USERS</text></g>
+              <polyline id="networkPath" points="80,405 226,333 382,275 525,229 804,249 950,186 1030,158" fill="none" stroke="#426e77" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".42"/>
+              <polyline id="dnsBranch" points="525,229 650,301" fill="none" stroke="#527b79" stroke-width="6" stroke-linecap="round" stroke-dasharray="9 9" opacity=".65"/>
+              <polyline id="activeTrail" points="80,405" fill="none" stroke="#12f6b3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#packetGlow)"/>
+              <g id="mapStage0" class="map-node" role="button" tabindex="-1" aria-label="Diagnose Radio access" transform="translate(226 333)"><circle class="node-halo" r="51"/><path d="M0-32L-17 27h34Z M0-20v48 M-14 6h28 M-22-23q22-19 44 0 M-30-31q30-29 60 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><text y="69">SMALL CELL</text></g>
+              <g id="mapStage1" class="map-node" role="button" tabindex="-1" aria-label="Diagnose 5G core" transform="translate(382 275)"><circle class="node-halo" r="52"/><rect x="-28" y="-27" width="56" height="52" rx="5" fill="#f1f8ec" stroke="currentColor" stroke-width="4"/><path d="M-18-12h36 M-18 0h36 M-18 12h36" stroke="currentColor" stroke-width="3"/><circle cx="-19" cy="-18" r="2" fill="#26b67a"/><text y="71">5G CORE</text></g>
+              <g id="mapStage2" class="map-node" role="button" tabindex="-1" aria-label="Diagnose DNS resolver" transform="translate(650 301)"><circle class="node-halo" r="52"/><rect x="-30" y="-30" width="60" height="58" rx="6" fill="#f1f8ec" stroke="currentColor" stroke-width="4"/><text class="icon-text" y="8">DNS</text><text y="72">DNS RESOLVER</text></g>
+              <g id="mapStage3" class="map-node" role="button" tabindex="-1" aria-label="Diagnose Edge delivery" transform="translate(804 249)"><circle class="node-halo" r="52"/><rect x="-30" y="-31" width="60" height="61" rx="5" fill="#f1f8ec" stroke="currentColor" stroke-width="4"/><path d="M-21-17h42 M-21-4h42 M-21 9h42" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="19" r="4" fill="#29ba78"/><text y="71">EDGE SERVER</text></g>
+              <g id="mapStage4" class="map-node" role="button" tabindex="-1" aria-label="Diagnose Data center" transform="translate(950 186)"><circle class="node-halo" r="55"/><rect x="-31" y="-36" width="62" height="72" rx="5" fill="#f1f8ec" stroke="currentColor" stroke-width="4"/><path d="M-22-23h44 M-22-10h44 M-22 3h44 M-22 16h44" stroke="currentColor" stroke-width="3"/><circle cx="19" cy="25" r="3" fill="#29ba78"/><text y="80">DATA CENTER</text></g>
+              <g id="mechanismBadge0" class="mechanism-badge" style="display:none" transform="translate(226 429)"><rect x="-73" y="-13" width="146" height="26" rx="13"/><text id="mechanismLabel0" y="5"></text></g>
+              <g id="mechanismBadge1" class="mechanism-badge" style="display:none" transform="translate(382 373)"><rect x="-73" y="-13" width="146" height="26" rx="13"/><text id="mechanismLabel1" y="5"></text></g>
+              <g id="mechanismBadge2" class="mechanism-badge" style="display:none" transform="translate(650 397)"><rect x="-73" y="-13" width="146" height="26" rx="13"/><text id="mechanismLabel2" y="5"></text></g>
+              <g id="mechanismBadge3" class="mechanism-badge" style="display:none" transform="translate(804 345)"><rect x="-73" y="-13" width="146" height="26" rx="13"/><text id="mechanismLabel3" y="5"></text></g>
+              <g id="mechanismBadge4" class="mechanism-badge" style="display:none" transform="translate(950 292)"><rect x="-73" y="-13" width="146" height="26" rx="13"/><text id="mechanismLabel4" y="5"></text></g>
+              <circle id="packetMarker" class="map-packet" cx="0" cy="0" r="10" aria-hidden="true"/>
+              <g class="map-destination" transform="translate(1030 158)"><circle r="15" fill="#2c5c5d"/><path d="M-6 0l4 5 8-11" fill="none" stroke="#d8f9d1" stroke-width="3"/></g>
+            </svg>
+          </div>
+          <div class="map-caption"><strong id="packetStatus">WAITING TO LAUNCH</strong><span id="diagnosisStatus" aria-live="polite">Inspect both traces, then locate the faulty node on the map.</span><span class="mobile-map-hint">Swipe the map ↔ to follow the packet</span><span>Illustrative path · not a live network trace</span></div>
+        </div>
+        <div id="missionConsole" class="mission-console">
+        <button id="toolReferenceBtn" class="reference-link" type="button">New to these tools? <span>Read all 7 explanations ↓</span></button>
+        <div class="dashboard"><div><small>IDENTITY</small><strong id="privacyMeter">Unchecked</strong></div><div><small>AUTHENTICATION</small><strong id="trustMeter">Unchecked</strong></div><div><small>PERFORMANCE</small><strong id="latencyMeter">Unchecked</strong></div><div><small>REPAIRS</small><strong id="scoreMeter">0 / 5</strong></div></div>
+        <div id="playLayout" class="play-layout"><div class="panel"><div class="panel-top"><span id="stepNumber" class="step-number">01 / 05</span><span id="stageType" class="stage-type">MISSION</span></div><p id="stageContext" class="context"></p><h3 id="stageTitle"></h3><p id="stageBody"></p><div id="eventBox" class="event-box" hidden></div><div class="panel-bottom"><span id="hintText">Start the lab to inspect a connection</span><button id="nextBtn" class="primary small" disabled>Continue →</button></div></div><aside id="toolbox" class="toolbox"><div class="toolbox-head"><p class="eyebrow">MECHANISM TOOLBOX</p><h3>Deploy a fix</h3><p>Read what each mechanism does here. After locating the fault on the map, deploy the one that fits.</p></div><div id="tools" class="tools"></div></aside></div>
+        </div>
+        </div>
+      </section>
+      <details id="guide" class="about guide world-guide"><summary><span class="eyebrow">NETWORK FIELD GUIDE</span><span>Learn what each network area does</span></summary><div class="guide-grid"><article><span>01</span><h3>Radio + mobile core</h3><p>The phone reaches a cell, then the mobile core. SUCI helps protect the subscriber-specific identity; 5G AKA authenticates mobile access.</p></article><article><span>02</span><h3>Routers + DNS</h3><p>Routers move packets between networks. DNS finds the website address; DNSSEC validates signed DNS answers.</p></article><article><span>03</span><h3>Edge + data center</h3><p>A CDN can serve cacheable content nearby. HTTPS/TLS protects the web connection. MFA adds a second factor when signing in.</p></article><article><span>04</span><h3>Crowded places</h3><p>A concert can overwhelm local radio capacity. Small cells can share that load when deployed by the operator.</p></article></div><p class="guide-note">You play a network and service designer. Carrier mechanisms are design choices, not settings a phone user can freely toggle.</p></details>
+      <section id="about" class="about"><p class="eyebrow">HOW TO PLAY</p><h2>Trace. Locate. Repair.</h2><p>Launch the packet from the phone. Read its traces as it crosses the map and stops at a fault. Click the affected equipment, then deploy a mechanism. A failed repair leaves the packet stopped so you can try another tool. Move on after it reaches the destination.</p></section>
+    </main>
+    <footer><span>GHOST IN THE PACKET</span><span>Educational simulation · 2026</span></footer>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
+
